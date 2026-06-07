@@ -40,7 +40,17 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+Verify the plan satisfies each constitution principle before proceeding:
+
+| Principle | Check | Status |
+|-----------|-------|--------|
+| I. Code Quality | Linting + type-check configured in CI; peer review process defined | ☐ |
+| II. Test-First | TDD cycle planned; coverage target ≥ 80%; integration tests cover service boundaries | ☐ |
+| III. UX Consistency | Design tokens used; loading/empty/error states scoped; WCAG 2.1 AA targeted | ☐ |
+| IV. Performance | API p95 ≤ 200 ms and page TTI ≤ 3 s included in acceptance criteria; benchmarks planned | ☐ |
+| V. Simplicity | No premature abstractions; dependency additions justified | ☐ |
+
+> If any gate fails, document the exemption with rationale in the Complexity Tracking table below.
 
 ## Project Structure
 

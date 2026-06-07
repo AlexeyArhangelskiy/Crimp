@@ -108,9 +108,19 @@
 <!--
   ACTION REQUIRED: Define measurable success criteria.
   These must be technology-agnostic and measurable.
+  Constitution-required criteria are pre-filled; add feature-specific ones below.
 -->
 
-### Measurable Outcomes
+### Constitution-Required Quality Gates
+
+- **SC-Q01**: Test coverage for this feature MUST reach ≥ 80% line/branch coverage.
+- **SC-Q02**: All linting and type-checking MUST pass with zero errors.
+- **SC-Q03**: All loading, empty, and error states MUST be handled in every UI component introduced.
+- **SC-Q04**: All interactive elements MUST be keyboard-accessible and pass automated WCAG 2.1 AA checks.
+- **SC-Q05**: All new API endpoints MUST respond within 200 ms at p95 under normal load.
+- **SC-Q06**: Page Time to Interactive MUST remain within 3 seconds on simulated 4G after this change.
+
+### Feature-Specific Outcomes
 
 - **SC-001**: [Measurable metric, e.g., "Users can complete account creation in under 2 minutes"]
 - **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
