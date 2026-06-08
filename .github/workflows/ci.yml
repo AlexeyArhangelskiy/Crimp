@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master, '00*-*']
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  analyze-and-test:
+    name: Analyze & Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.x'
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Generate code (Hive adapters)
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Analyze (zero errors gate)
+        run: flutter analyze --fatal-infos
+
+      - name: Run tests with coverage
+        run: flutter test --coverage
+
+      - name: Check coverage ≥ 80%
+        run: |
+          sudo apt-get install -y lcov
+          lcov --summary coverage/lcov.info | tee /tmp/coverage_summary.txt
+          LINES=$(grep 'lines......:' /tmp/coverage_summary.txt | grep -o '[0-9]*\.[0-9]*%' | head -1 | tr -d '%')
+          echo "Line coverage: ${LINES}%"
+          python3 -c "import sys; cov=float('${LINES}'); sys.exit(0 if cov >= 80 else 1)"
